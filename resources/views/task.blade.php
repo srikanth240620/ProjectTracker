@@ -121,7 +121,7 @@
       <div class="modal-footer">
         <input type="hidden" name="edit_id" id="edit_id">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        <button type="submit" class="btn btn-primary"><span class="title"></span></button>
+        <button type="submit" class="btn btn-success"><span class="title"></span></button>
       </div>
        </form>
     </div>

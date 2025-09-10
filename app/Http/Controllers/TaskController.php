@@ -16,9 +16,13 @@ class TaskController extends Controller
     public function index()
     {
 
-        $task = Task::join('project', 'project.id', '=', 'task.project_id')
-            ->join('users', 'users.id', '=', 'task.user_id')
-            ->select('task.*', 'project.project', 'users.name as user_name', DB::raw("DATE_FORMAT(due_date, '%d-%m-%Y') as due_date"), 'due_date as format_due_date', DB::raw("DATE_FORMAT(user_date, '%d-%m-%Y') as user_date"))
+        $query = Task::join('project', 'project.id', '=', 'task.project_id')
+            ->join('users', 'users.id', '=', 'task.user_id');
+        if (auth()->user()->role != 1) {
+            $query = $query->where('task.user_id', auth()->user()->id);
+        }
+
+        $task = $query->select('task.*', 'project.project', 'users.name as user_name', DB::raw("DATE_FORMAT(due_date, '%d-%m-%Y') as due_date"), 'due_date as format_due_date', DB::raw("DATE_FORMAT(user_date, '%d-%m-%Y') as user_date"))
             ->orderby('task.id', 'desc')->get();
         return response()->json([
             'data' => $task
