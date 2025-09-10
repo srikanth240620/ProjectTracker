@@ -1,9 +1,8 @@
 @extends('layouts.app')
 
 @section('style')
-<link rel="stylesheet" href="https://cdn.datatables.net/2.3.4/css/dataTables.dataTables.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery-toast-plugin/dist/jquery.toast.min.css">
-
+<link rel="stylesheet" href="{{url('/assets/dataTables.dataTables.css')}}">
+<link rel="stylesheet" href="{{url('/assets/jquery.toast.min.css')}}">
 <style>
      #example {
         text-align: left;
@@ -113,9 +112,9 @@
 @endsection
 
 @section('script')
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://cdn.datatables.net/2.3.4/js/dataTables.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jquery-toast-plugin/dist/jquery.toast.min.js"></script>
+<script src="{{url('/assets/jquery-3.6.0.min.js')}}"></script>
+<script src="{{url('/assets/dataTables.js')}}"></script>
+<script src="{{url('/assets/jquery.toast.min.js')}}"></script>
 
 <script src="{{url('/assets/user_task.js')}}">
 
